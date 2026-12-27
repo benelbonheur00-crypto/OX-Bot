@@ -1,0 +1,17 @@
+{
+  "name": "ox-bot",
+  "version": "1.0.0",
+  "description": "OX BOT par OX-TECH. Intelligence. Innovation. Connexion.",
+  "type": "module",
+  "main": "ox-bot.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node ox-bot.mjs",
+    "init": "node ox-bot.mjs init"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

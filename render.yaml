@@ -1,0 +1,57 @@
+# Plan de déploiement Render pour OX BOT.
+# Dans le tableau de bord Render : Blueprints -> New Blueprint Instance -> connecter ce dépôt.
+services:
+  - type: web
+    name: ox-bot
+    runtime: node
+    plan: free            # passez à un plan payant (Starter) pour un service qui ne se met jamais en veille
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PUBLIC_URL
+        value: https://ox-bot.onrender.com   # à corriger si Render choisit un autre nom
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ox-bot-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        sync: false        # à coller vous-même : sortie de `openssl rand -hex 32`
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false        # sortie de `node ox-bot.mjs hash "votre mot de passe"`
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: MONCASH_CLIENT_ID
+        sync: false
+      - key: MONCASH_CLIENT_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: ox-bot-db
+    plan: free            # la base gratuite Render expire après un certain temps ; passez à un plan payant pour la production
